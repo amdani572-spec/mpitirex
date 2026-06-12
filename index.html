@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif T-Rex Kelas 6</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #111e12;
+            color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 16:9 Aspect Ratio Container */
+        .mockup-container {
+            width: 100vw;
+            height: 56.25vw; /* 16:9 ratio */
+            max-width: 1280px;
+            max-height: 720px;
+            background: linear-gradient(135deg, #162a19 0%, #0d160e 100%);
+            border: 4px solid #2e4f33;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            display: flex;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* LEFT SIDE - CONTENT (50%) */
+        .left-panel {
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid #2e4f33;
+            background: rgba(20, 35, 22, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 2;
+        }
+
+        .header-section {
+            padding: 15px 20px;
+            background: rgba(10, 20, 12, 0.5);
+            border-bottom: 2px solid #2e4f33;
+        }
+
+        .header-section h1 {
+            font-size: 1.4rem;
+            color: #ff6f3c;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 2px;
+        }
+
+        .header-section p {
+            font-size: 0.8rem;
+            color: #a4c2a8;
+        }
+
+        /* Tabs Navigation */
+        .tab-navigation {
+            display: flex;
+            background: rgba(5, 10, 6, 0.3);
+            border-bottom: 1px solid #2e4f33;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px 10px;
+            background: none;
+            border: none;
+            color: #a4c2a8;
+            font-size: 0.9rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            outline: none;
+        }
+
+        .tab-btn:hover {
+            background: rgba(46, 79, 51, 0.3);
+            color: #fff;
+        }
+
+        .tab-btn.active {
+            background: #2e4f33;
+            color: #fff;
+            border-bottom: 3px solid #ff6f3c;
+        }
+
+        /* Tab Content Area */
+        .content-area {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Content Styling */
+        .content-area h2 {
+            font-size: 1.2rem;
+            color: #ff6f3c;
+            margin-bottom: 12px;
+            border-left: 4px solid #ff6f3c;
+            padding-left: 8px;
+        }
+
+        .content-area ul {
+            margin-left: 20px;
+            margin-top: 8px;
+        }
+
+        .content-area li {
+            margin-bottom: 8px;
+        }
+
+        /* Quiz Styling */
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(46, 79, 51, 0.5);
+        }
+
+        .quiz-question {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #e0e0e0;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .option-btn {
+            background: rgba(46, 79, 51, 0.2);
+            border: 1px solid #2e4f33;
+            color: #d0d0d0;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover {
+            background: rgba(46, 79, 51, 0.5);
+            color: #fff;
+        }
+
+        .option-btn.correct {
+            background: #2e7d32 !important;
+            border-color: #4caf50;
+            color: white;
+            font-weight: bold;
+        }
+
+        .option-btn.wrong {
+            background: #c62828 !important;
+            border-color: #f44336;
+            color: white;
+        }
+
+        /* RIGHT SIDE - IFRAME (50%) */
+        .right-panel {
+            width: 50%;
+            height: 100%;
+            background: #000;
+            position: relative;
+        }
+
+        .right-panel iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Decorative watermark or footer info inside left panel */
+        .footer-info {
+            padding: 8px 20px;
+            background: rgba(5, 10, 6, 0.5);
+            font-size: 0.75rem;
+            color: #708e74;
+            text-align: right;
+            border-top: 1px solid rgba(46, 79, 51, 0.3);
+        }
+
+        /* Custom Scrollbar for Content Area */
+        .content-area::-webkit-scrollbar {
+            width: 6px;
+        }
+        .content-area::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+        }
+        .content-area::-webkit-scrollbar-thumb {
+            background: #2e4f33;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mockup-container">
+        
+        <!-- SEPARUH KIRI: NAVIGASI & KONTEN -->
+        <div class="left-panel">
+            
+            <!-- Header -->
+            <div class="header-section">
+                <h1>Mengenal Tyrannosaurus Rex</h1>
+                <p>IPAS Kelas 6 (Fase C) | Penyusun: Amdani Darussalam (SMA Negeri 10 Depok)</p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" onclick="openTab('tujuan')">Tujuan Pembelajaran</button>
+                <button class="tab-btn" onclick="openTab('materi')">Uraian Materi</button>
+                <button class="tab-btn" onclick="openTab('evaluasi')">Evaluasi Sesi</button>
+            </div>
+
+            <!-- Tab Contents Area -->
+            <div class="content-area">
+                
+                <!-- Tab 1: Tujuan Pembelajaran -->
+                <div id="tujuan" class="tab-content active">
+                    <h2>Tujuan Pembelajaran (Fase C)</h2>
+                    <p>Setelah mengikuti sesi pembelajaran interaktif ini, diharapkan:</p>
+                    <ul>
+                        <li>Siswa mampu mengidentifikasi karakteristik fisik, struktur tubuh, dan ukuran dari <strong>Tyrannosaurus Rex (T-Rex)</strong> sebagai salah satu hewan karnivora purba melalui pengamatan model 3D/AR secara akurat.</li>
+                        <li>Siswa mampu menganalisis bentuk adaptasi morfologi T-Rex terhadap lingkungannya pada masa perlapisan bumi zaman kapur (<em>Cretaceous</em>).</li>
+                    </ul>
+                </div>
+
+                <!-- Tab 2: Uraian Materi -->
+                <div id="materi" class="tab-content">
+                    <h2>🦖 Si Raja Kadal yang Kejam</h2>
+                    <p><em>Tyrannosaurus Rex</em> (T-Rex) adalah salah satu jenis dinosaurus karnivora (pemakan daging) terbesar yang pernah menguasai bumi pada masa 68 sampai 66 juta tahun yang lalu.</p>
+                    
+                    <h2 style="margin-top: 15px;">Karakteristik Utama Tubuh T-Rex:</h2>
+                    <ul>
+                        <li><strong>Ukuran Raksasa:</strong> Memiliki panjang tubuh mencapai 12 meter dan tinggi sekitar 4–6 meter, dengan perkiraan berat badan mencapai 8 ton.</li>
+                        <li><strong>Rahang & Gigi Kuat:</strong> Memiliki kekuatan gigitan terkuat di antara hewan darat purba lainnya, sanggup menghancurkan tulang mangsa dengan mudah.</li>
+                        <li><strong>Tangan Depan yang Kecil:</strong> Meskipun tubuhnya sangat besar, T-Rex memiliki sepasang tangan depan yang sangat pendek dan kecil yang masing-masing hanya memiliki <strong>dua jari</strong>. Para ahli masih meneliti fungsi pasti dari tangan unik ini.</li>
+                    </ul>
+                </div>
+
+                <!-- Tab 3: Evaluasi -->
+                <div id="evaluasi" class="tab-content">
+                    <h2>Uji Pemahaman Kamu</h2>
+                    <div class="quiz-container">
+                        
+                        <!-- Soal 1 -->
+                        <div class="quiz-card">
+                            <div class="quiz-question">1. Pada zaman periode apa T-Rex hidup sebelum akhirnya punah?</div>
+                            <div class="options-grid">
+                                <button class="option-btn" onclick="checkAnswer(this, false)">A. Jura (Jurassic)</button>
+                                <button class="option-btn" onclick="checkAnswer(this, true)">B. Kapur (Cretaceous)</button>
+                                <button class="option-btn" onclick="checkAnswer(this, false)">C. Trias (Triassic)</button>
+                                <button class="option-btn" onclick="checkAnswer(this, false)">D. Paleogen</button>
+                            </div>
+                        </div>
+
+                        <!-- Soal 2 -->
+                        <div class="quiz-card">
+                            <div class="quiz-question">2. Berdasarkan jenis makanannya, T-Rex termasuk ke dalam kelompok hewan...</div>
+                            <div class="options-grid">
+                                <button class="option-btn" onclick="checkAnswer(this, false)">A. Herbivora</button>
+                                <button class="option-btn" onclick="checkAnswer(this, true)">B. Karnivora</button>
+                                <button class="option-btn" onclick="checkAnswer(this, false)">C. Omnivora</button>
+                                <button class="option-btn" onclick="checkAnswer(this, false)">D. Insektivora</button>
+                            </div>
+                        </div>
+
+                        <!-- Soal 3 -->
+                        <div class="quiz-card">
+                            <div class="quiz-question">3. Berapa jumlah jari yang dimiliki T-Rex pada masing-masing tangan kecilnya?</div>
+                            <div class="options-grid">
+                                <button class="option-btn" onclick="checkAnswer(this, false)">A. 1 jari</button>
+                                <button class="option-btn" onclick="checkAnswer(this, true)">B. 2 jari</button>
+                                <button class="option-btn" onclick="checkAnswer(this, false)">C. 3 jari</button>
+                                <button class="option-btn" onclick="checkAnswer(this, false)">D. 4 jari</button>
+                            </div>
+                        </div>
+
+                        <!-- Soal 4 -->
+                        <div class="quiz-card">
+                            <div class="quiz-question">4. Apa fungsi utama dari rahang besar dan gigi tajam yang dimiliki oleh T-Rex?</div>
+                            <div class="options-grid">
+                                <button class="option-btn" onclick="checkAnswer(this, false)">A. Mengunyah dedaunan tinggi</button>
+                                <button class="option-btn" onclick="checkAnswer(this, false)">B. Menyaring air di rawa-rawa</button>
+                                <button class="option-btn" onclick="checkAnswer(this, true)">C. Mencabik daging dan tulang</button>
+                                <button class="option-btn" onclick="checkAnswer(this, false)">D. Hanya hiasan kepala</button>
+                            </div>
+                        </div>
+
+                        <!-- Soal 5 -->
+                        <div class="quiz-card">
+                            <div class="quiz-question">5. Mengapa model 3D/AR T-Rex sangat membantu kita belajar?</div>
+                            <div class="options-grid">
+                                <button class="option-btn" onclick="checkAnswer(this, true)">A. Bisa melihat tubuhnya nyata & interaktif</button>
+                                <button class="option-btn" onclick="checkAnswer(this, false)">B. T-Rex asli masih hidup di lab</button>
+                                <button class="option-btn" onclick="checkAnswer(this, false)">C. Model 3D bisa berubah jadi asli</button>
+                                <button class="option-btn" onclick="checkAnswer(this, false)">D. Model 3D harganya sangat murah</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Badge -->
+            <div class="footer-info">
+                Rasio Mockup Aktual 16:9 • Interaktif Sisi-Kiri & Kanan
+            </div>
+        </div>
+
+        <!-- SEPARUH KANAN: EMBED IFRAME ASSEMBLR EDU (FULL) -->
+        <div class="right-panel">
+            <iframe 
+                src="https://asblr.com/CtQjqM" 
+                allowfullscreen 
+                allow="autoplay; gyroscope; accelerometer; vr">
+            </iframe>
+        </div>
+
+    </div>
+
+    <!-- Interactive Navigation Scripts -->
+    <script>
+        function openTab(tabId) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(button => button.classList.remove('active'));
+
+            // Show current tab content and activate button
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function checkAnswer(button, isCorrect) {
+            // Find all buttons in the same question grid
+            const parentGrid = button.parentElement;
+            const buttons = parentGrid.querySelectorAll('.option-btn');
+            
+            // Clear previous states for this question
+            buttons.forEach(btn => {
+                btn.classList.remove('correct', 'wrong');
+            });
+
+            // Apply style based on answer correct/wrong
+            if(isCorrect) {
+                button.classList.add('correct');
+            } else {
+                button.classList.add('wrong');
+                // Optional: show the correct answer too
+                buttons.forEach(btn => {
+                    if(btn.innerText.includes('B.') && (parentGrid.parentElement.firstElementChild.innerText.includes('1.') || parentGrid.parentElement.firstElementChild.innerText.includes('2.') || parentGrid.parentElement.firstElementChild.innerText.includes('3.'))) {
+                        btn.classList.add('correct');
+                    }
+                    if(btn.innerText.includes('C.') && parentGrid.parentElement.firstElementChild.innerText.includes('4.')) {
+                        btn.classList.add('correct');
+                    }
+                    if(btn.innerText.includes('A.') && parentGrid.parentElement.firstElementChild.innerText.includes('5.')) {
+                        btn.classList.add('correct');
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
